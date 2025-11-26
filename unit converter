@@ -1,0 +1,140 @@
+import java.util.Scanner;
+
+public class UnitConverter {
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n==============================");
+            System.out.println("       UNIT CONVERTER");
+            System.out.println("==============================");
+            System.out.println("1. Length Converter (km <-> miles)");
+            System.out.println("2. Temperature Converter (C <-> F)");
+            System.out.println("3. Weight Converter (kg <-> pounds)");
+            System.out.println("4. Time Converter (minutes <-> seconds)");
+            System.out.println("5. Exit");
+            System.out.println("==============================");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    lengthConverter(sc);
+                    break;
+
+                case 2:
+                    temperatureConverter(sc);
+                    break;
+
+                case 3:
+                    weightConverter(sc);
+                    break;
+
+                case 4:
+                    timeConverter(sc);
+                    break;
+
+                case 5:
+                    System.out.println("Exiting... Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Try again.");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+
+    // ---------------- LENGTH CONVERTER ----------------
+    public static void lengthConverter(Scanner sc) {
+        System.out.println("\n--- Length Converter ---");
+        System.out.println("1. Kilometers to Miles");
+        System.out.println("2. Miles to Kilometers");
+        System.out.print("Choose option: ");
+
+        int ch = sc.nextInt();
+        System.out.print("Enter value: ");
+        double value = sc.nextDouble();
+
+        if (ch == 1) {
+            double miles = value * 0.621371;
+            System.out.println(value + " km = " + miles + " miles");
+        } else if (ch == 2) {
+            double km = value / 0.621371;
+            System.out.println(value + " miles = " + km + " km");
+        } else {
+            System.out.println("Invalid option.");
+        }
+    }
+
+    // ---------------- TEMPERATURE CONVERTER ----------------
+    public static void temperatureConverter(Scanner sc) {
+        System.out.println("\n--- Temperature Converter ---");
+        System.out.println("1. Celsius to Fahrenheit");
+        System.out.println("2. Fahrenheit to Celsius");
+        System.out.print("Choose option: ");
+
+        int ch = sc.nextInt();
+        System.out.print("Enter value: ");
+        double value = sc.nextDouble();
+
+        if (ch == 1) {
+            double f = (value * 9/5) + 32;
+            System.out.println(value + " °C = " + f + " °F");
+        } else if (ch == 2) {
+            double c = (value - 32) * 5/9;
+            System.out.println(value + " °F = " + c + " °C");
+        } else {
+            System.out.println("Invalid option.");
+        }
+    }
+
+    // ---------------- WEIGHT CONVERTER ----------------
+    public static void weightConverter(Scanner sc) {
+        System.out.println("\n--- Weight Converter ---");
+        System.out.println("1. Kilograms to Pounds");
+        System.out.println("2. Pounds to Kilograms");
+        System.out.print("Choose option: ");
+
+        int ch = sc.nextInt();
+        System.out.print("Enter value: ");
+        double value = sc.nextDouble();
+
+        if (ch == 1) {
+            double pounds = value * 2.20462;
+            System.out.println(value + " kg = " + pounds + " pounds");
+        } else if (ch == 2) {
+            double kg = value / 2.20462;
+            System.out.println(value + " pounds = " + kg + " kg");
+        } else {
+            System.out.println("Invalid option.");
+        }
+    }
+
+    // ---------------- TIME CONVERTER ----------------
+    public static void timeConverter(Scanner sc) {
+        System.out.println("\n--- Time Converter ---");
+        System.out.println("1. Minutes to Seconds");
+        System.out.println("2. Seconds to Minutes");
+        System.out.print("Choose option: ");
+
+        int ch = sc.nextInt();
+        System.out.print("Enter value: ");
+        double value = sc.nextDouble();
+
+        if (ch == 1) {
+            double sec = value * 60;
+            System.out.println(value + " mins = " + sec + " seconds");
+        } else if (ch == 2) {
+            double min = value / 60;
+            System.out.println(value + " seconds = " + min + " mins");
+        } else {
+            System.out.println("Invalid option.");
+        }
+    }
+}
